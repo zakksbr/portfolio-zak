@@ -1,8 +1,8 @@
 // données reprises telles quelles de script.js (site actuel)
 export const feedbacks = [
     {
-        "team1": "BRUGES ES",
-        "team2": "LÈGE CAP FERRET US",
+        "team1": "Bruges ES",
+        "team2": "Lège Cap Ferret US",
         "logo1": "assets/img/bruges.png",
         "logo2": "assets/img/lege-cap-ferret.png",
         "date": "11/10/2026",
@@ -121,8 +121,8 @@ export const feedbacks = [
         ]
     },
     {
-        "team1": "BÈGLES",
-        "team2": "PAYS AUROSAIS",
+        "team1": "Bègles",
+        "team2": "Pays Aurossais",
         "logo1": "assets/img/begles.png.webp",
         "logo2": "assets/img/fcpa.png",
         "date": "23/05/2026",
@@ -278,8 +278,8 @@ export const feedbacks = [
         ]
     },
     {
-        "team1": "ST LOUBÈS",
-        "team2": "ARSAC LE PIAN",
+        "team1": "St Loubès",
+        "team2": "Arsac Le Pian",
         "logo1": "assets/img/loub.png",
         "logo2": "assets/img/arsa.png",
         "date": "15/03/2026",
@@ -435,8 +435,8 @@ export const feedbacks = [
         ]
     },
     {
-        "team1": "RIVE DROITE",
-        "team2": "CUBNEZAIS",
+        "team1": "Rive Droite",
+        "team2": "Cubnezais",
         "logo1": "assets/img/rd.png",
         "logo2": "assets/img/cubnezais.jpg",
         "date": "25/04/2026",

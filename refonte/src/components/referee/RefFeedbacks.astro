@@ -1,28 +1,61 @@
 ---
+import TitleBar from '../TitleBar.astro'
 import ClubLogo from './ClubLogo.astro'
 import { feedbacks } from '../../data/feedbacks.js'
+
+const author = (fb: any) => fb.observateur ? `Observateur : ${fb.observateur}` : `Tuteur : ${fb.tutor}`
 ---
-<section id="ref-feedbacks" aria-labelledby="ref-feedbacks-heading" class="flex flex-col gap-8">
+<section id="ref-feedbacks" aria-labelledby="ref-feedbacks-heading" class="flex flex-col gap-6">
     <h2 id="ref-feedbacks-heading" class="section-heading">Retours</h2>
-    <div class="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
-        {feedbacks.map((fb, index) => (
-            <article class="glass window reveal flex flex-col">
-                <div class="flex items-center gap-3 border-b border-white/[0.07] bg-white/[0.03] px-5 py-4">
-                    <ClubLogo src={fb.logo1} alt={`Logo ${fb.team1}`} class="h-11 w-11" />
-                    <div class="flex min-w-0 flex-1 flex-col items-center text-center">
-                        <h3 class="m-0 text-[15px] font-bold leading-snug">{fb.team1} - {fb.team2}</h3>
-                        <p class="m-0 text-[13px] text-[#a1a1a6]">Le {fb.date}</p>
-                    </div>
-                    <ClubLogo src={fb.logo2} alt={`Logo ${fb.team2}`} class="h-11 w-11" />
-                </div>
-                <div class="flex flex-1 flex-col gap-2 px-5 py-5">
-                    <h4 class="label-caps m-0">Appréciation générale :</h4>
-                    <p class="m-0 line-clamp-6 text-[#d1d1d6]">"{fb.appreciation}"</p>
-                </div>
-                <div class="px-5 pb-5">
-                    <button type="button" class="btn btn-secondary w-full" data-open-dialog={`feedback-${index}`} aria-haspopup="dialog">Voir le rapport complet</button>
-                </div>
-            </article>
-        ))}
+    <div class="glass window" data-feedback-reader>
+        <TitleBar title="Rapports d'arbitrage" />
+        <div class="flex flex-col md:flex-row">
+            <ul class="m-0 flex list-none flex-col gap-1 border-b border-white/[0.08] bg-black/20 p-2.5 md:w-[340px] md:flex-none md:border-b-0 md:border-r">
+                {feedbacks.map((fb, index) => (
+                    <li>
+                        <button type="button" class="feedback-item" data-feedback-item={index} aria-pressed={String(index === 0)} aria-controls={`feedback-panel-${index}`}>
+                            <span class="flex flex-none -space-x-2">
+                                <ClubLogo src={fb.logo1} alt="" width={96} class="h-10 w-10 border-2 border-[#1b1b1e]" />
+                                <ClubLogo src={fb.logo2} alt="" width={96} class="h-10 w-10 border-2 border-[#1b1b1e]" />
+                            </span>
+                            <span class="min-w-0">
+                                <span class="block font-semibold leading-snug">{fb.team1} - {fb.team2}</span>
+                                <span class="block text-sm text-[#b8b8bd]">{fb.date} · {fb.category}</span>
+                            </span>
+                        </button>
+                    </li>
+                ))}
+            </ul>
+
+            <div class="grid min-w-0 flex-1">
+                {feedbacks.map((fb, index) => (
+                    <article id={`feedback-panel-${index}`} class="feedback-panel" data-feedback-panel={index} data-active={String(index === 0)} aria-label={`${fb.team1} - ${fb.team2}`}>
+                        <div class="grid grid-cols-[1fr_auto_1fr] items-start gap-3 md:gap-6">
+                            <div class="flex flex-col items-center gap-2.5 text-center">
+                                <ClubLogo src={fb.logo1} alt="" width={200} class="h-16 w-16 md:h-20 md:w-20" />
+                                <h3 class="m-0 text-base font-bold leading-snug">{fb.team1}</h3>
+                            </div>
+                            <p class="m-0 flex h-16 items-center font-display text-2xl font-bold md:h-20 md:text-4xl">{fb.score ? fb.score.replace('-', ' - ') : <span class="text-xl text-[#b8b8bd]">VS</span>}</p>
+                            <div class="flex flex-col items-center gap-2.5 text-center">
+                                <ClubLogo src={fb.logo2} alt="" width={200} class="h-16 w-16 md:h-20 md:w-20" />
+                                <p class="m-0 text-base font-bold leading-snug">{fb.team2}</p>
+                            </div>
+                        </div>
+
+                        <p class="m-0 text-center text-sm text-[#b8b8bd]">{author(fb)}</p>
+
+                        <div class="border-t border-white/[0.12] pt-5">
+                            <h4 class="m-0 mb-1.5 text-base font-bold text-[var(--world)]">Appréciation</h4>
+                            <p class="m-0 line-clamp-6 max-w-[65ch] whitespace-pre-line text-[#e8e8ed]">{fb.appreciation}</p>
+                        </div>
+                        <div>
+                            <h4 class="m-0 mb-1.5 text-base font-bold text-[var(--world)]">Conseils prioritaires</h4>
+                            <p class="m-0 max-w-[65ch] text-[#e8e8ed]">{fb.conseils}</p>
+                        </div>
+                        <button type="button" class="btn btn-primary mt-auto self-start" data-open-dialog={`feedback-${index}`} aria-haspopup="dialog">Lire le rapport complet</button>
+                    </article>
+                ))}
+            </div>
+        </div>
     </div>
 </section>

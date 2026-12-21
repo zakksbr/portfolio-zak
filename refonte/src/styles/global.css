@@ -770,18 +770,60 @@
 
     .eval-badge {
         flex: 0 0 auto;
-        padding: 2px 8px;
-        border-radius: 6px;
-        font-size: 11px;
-        font-weight: 700;
+        font-size: 14px;
+        font-weight: 600;
         white-space: nowrap;
     }
 
-    .badge-acquis { background: rgba(46, 204, 113, 0.15); color: #2ecc71; border: 1px solid #2ecc71; }
-    .badge-encours { background: rgba(230, 126, 34, 0.15); color: #e67e22; border: 1px solid #e67e22; }
-    .badge-nonobs { background: rgba(160, 160, 160, 0.15); color: #a0a0a0; border: 1px solid #a0a0a0; }
-    .badge-pf { background: #2ecc71; color: #0c0c0c; border: 1px solid #2ecc71; }
-    .badge-ms { background: rgba(231, 76, 60, 0.15); color: #ff7b6b; border: 1px solid #e74c3c; }
+    .badge-acquis { color: #2ecc71; }
+    .badge-encours { color: #f0a050; }
+    .badge-nonobs { color: #a0a0a0; }
+    .badge-pf { color: #2ecc71; }
+    .badge-ms { color: #ff7b6b; }
+
+    .feedback-item {
+        display: flex;
+        width: 100%;
+        align-items: center;
+        gap: 12px;
+        padding: 12px;
+        border: 0;
+        border-radius: 9px;
+        background: transparent;
+        color: var(--color-ink);
+        font: inherit;
+        text-align: left;
+        cursor: pointer;
+    }
+
+    .feedback-item:hover {
+        background: rgba(255, 255, 255, 0.06);
+    }
+
+    .feedback-item[aria-pressed="true"] {
+        background: var(--world-glow);
+    }
+
+    /* tous les rapports occupent la même case : la fenêtre garde sa hauteur quand on change */
+    .feedback-panel {
+        display: flex;
+        grid-area: 1 / 1;
+        min-width: 0;
+        flex-direction: column;
+        gap: 20px;
+        padding: 28px 24px;
+        visibility: hidden;
+    }
+
+    .feedback-panel[data-active="true"] {
+        visibility: visible;
+    }
+
+    @media (min-width: 768px) {
+        .feedback-panel {
+            padding: 32px 40px;
+        }
+    }
 
     .club-logo {
         display: flex;

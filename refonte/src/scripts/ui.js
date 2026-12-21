@@ -169,6 +169,19 @@ function initMatchFinder() {
     roleButtons.forEach(btn => btn.addEventListener('click', () => { role = btn.dataset.matchRole; apply() }))
 }
 
+// les retours : un rapport choisi à gauche, affiché à droite
+function initFeedbackReader() {
+    const reader = document.querySelector('[data-feedback-reader]')
+    if (!reader) return
+    const items = [...reader.querySelectorAll('[data-feedback-item]')]
+    const panels = [...reader.querySelectorAll('[data-feedback-panel]')]
+    const show = id => {
+        items.forEach(item => item.setAttribute('aria-pressed', String(item.dataset.feedbackItem === id)))
+        panels.forEach(panel => { panel.dataset.active = String(panel.dataset.feedbackPanel === id) })
+    }
+    items.forEach(item => item.addEventListener('click', () => show(item.dataset.feedbackItem)))
+}
+
 // le carrousel des actualités côté arbitrage
 function initCarousel() {
     document.querySelectorAll('[data-carousel]').forEach(carousel => {
@@ -218,4 +231,5 @@ initDockTracking()
 initFinders()
 initCarousel()
 initMatchFinder()
+initFeedbackReader()
 initDialogs()
