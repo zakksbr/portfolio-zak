@@ -26,14 +26,13 @@ const csp = "default-src 'self'; script-src 'self' https://cdnjs.cloudflare.com;
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     {import.meta.env.PROD && <meta http-equiv="Content-Security-Policy" content={csp} />}
     <meta name="referrer" content="strict-origin-when-cross-origin" />
-    <script is:inline src="/loader.js"></script>
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={url} />
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;900&display=swap" rel="stylesheet" />
 
     <link rel="icon" type="image/png" href="/assets/img/favicon-96x96.png" sizes="96x96" />
     <link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg" />
@@ -60,12 +59,6 @@ const csp = "default-src 'self'; script-src 'self' https://cdnjs.cloudflare.com;
     <link rel="image_src" href={ogImage} />
 </head>
 <body data-world={world}>
-    <div class="loader" aria-hidden="true">
-        <div class="loader-inner">
-            <span class="loader-logo"><span class="loader-letter">Z</span><span class="loader-letter">S</span><span class="loader-dot">.</span></span>
-            <span class="loader-bar"><span></span></span>
-        </div>
-    </div>
     <MenuBar world={world} links={links} />
     <main class="mx-auto flex w-full max-w-[1240px] flex-col gap-16 px-4 pb-36 pt-10 md:gap-24 md:px-6 md:pt-16">
         <slot />
