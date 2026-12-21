@@ -1,0 +1,15 @@
+---
+// la barre de titre d'une fenêtre macOS : trois boutons, un titre centré, des outils à droite
+interface Props {
+    title?: string
+    class?: string
+    titleAttrs?: Record<string, string>
+}
+
+const { title, class: className = '', titleAttrs = {} } = Astro.props
+---
+<div class:list={['titlebar', className]}>
+    <div class="traffic" aria-hidden="true"><span></span><span></span><span></span></div>
+    <div class="titlebar-title" {...titleAttrs}>{title}</div>
+    <div class="flex items-center justify-end gap-2"><slot name="toolbar" /></div>
+</div>

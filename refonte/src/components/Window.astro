@@ -1,4 +1,6 @@
 ---
+import TitleBar from './TitleBar.astro'
+
 interface Props {
     title?: string
     id?: string
@@ -9,10 +11,6 @@ interface Props {
 const { title, id, class: className = '', label } = Astro.props
 ---
 <section id={id} class:list={['glass window', className]} aria-label={label ?? title}>
-    <div class="titlebar">
-        <div class="traffic" aria-hidden="true"><span></span><span></span><span></span></div>
-        <div class="titlebar-title">{title}</div>
-        <div class="flex justify-end"><slot name="toolbar" /></div>
-    </div>
+    <TitleBar title={title}><slot name="toolbar" slot="toolbar" /></TitleBar>
     <slot />
 </section>
