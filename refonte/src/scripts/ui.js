@@ -125,6 +125,50 @@ function initFinders() {
     })
 }
 
+// la liste des matchs côté arbitrage : filtre par compétition et par rôle, comme dans le Finder
+function initMatchFinder() {
+    const finder = document.querySelector('[data-match-finder]')
+    if (!finder) return
+    const rows = [...finder.querySelectorAll('[data-match]')]
+    const groupButtons = [...finder.querySelectorAll('[data-match-group]')]
+    const roleButtons = [...finder.querySelectorAll('[data-match-role]')]
+    const title = finder.querySelector('[data-match-title]')
+    const count = finder.querySelector('[data-match-count]')
+    const empty = finder.querySelector('[data-match-empty]')
+    let group = 'all'
+    let role = 'all'
+
+    const inGroup = (row, value) => value === 'all' || row.dataset.competition === value
+    const inRole = (row, value) => value === 'all' || row.dataset.role === value
+    const plural = n => `${n} match${n > 1 ? 's' : ''}`
+
+    const apply = () => {
+        let shown = 0
+        rows.forEach(row => {
+            const ok = inGroup(row, group) && inRole(row, role)
+            row.hidden = !ok
+            if (ok) shown++
+        })
+        // chaque compteur tient compte de l'autre filtre
+        groupButtons.forEach(btn => {
+            const value = btn.dataset.matchGroup
+            btn.setAttribute('aria-pressed', String(value === group))
+            btn.querySelector('[data-match-group-count]').textContent = rows.filter(r => inGroup(r, value) && inRole(r, role)).length
+        })
+        roleButtons.forEach(btn => {
+            const value = btn.dataset.matchRole
+            btn.setAttribute('aria-pressed', String(value === role))
+            btn.querySelector('[data-match-role-count]').textContent = rows.filter(r => inGroup(r, group) && inRole(r, value)).length
+        })
+        if (title) title.textContent = group === 'all' ? 'Tous les matchs' : group
+        if (count) count.textContent = plural(shown)
+        if (empty) empty.hidden = shown !== 0
+    }
+
+    groupButtons.forEach(btn => btn.addEventListener('click', () => { group = btn.dataset.matchGroup; apply() }))
+    roleButtons.forEach(btn => btn.addEventListener('click', () => { role = btn.dataset.matchRole; apply() }))
+}
+
 // le carrousel des actualités côté arbitrage
 function initCarousel() {
     document.querySelectorAll('[data-carousel]').forEach(carousel => {
@@ -173,4 +217,5 @@ initSectionsMenu()
 initDockTracking()
 initFinders()
 initCarousel()
+initMatchFinder()
 initDialogs()

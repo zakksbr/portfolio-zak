@@ -724,38 +724,49 @@
 
     .m-badge {
         display: inline-block;
-        padding: 2px 8px;
-        border-radius: 6px;
-        font-size: 12px;
+        min-width: 2.6em;
+        font-size: 14px;
         font-weight: 700;
-        color: #ffffff;
         white-space: nowrap;
     }
 
     .m-role {
-        display: inline-block;
-        padding: 2px 8px;
-        border-radius: 6px;
-        font-size: 11px;
-        font-weight: 700;
-        letter-spacing: 0.05em;
-        text-transform: uppercase;
+        font-size: 14px;
+        color: var(--color-muted);
         white-space: nowrap;
     }
 
-    .role-central { color: #2ecc71; border: 1px solid #2ecc71; }
-    .badge-d2 { background: #0062cc; }
-    .badge-u17 { background: #1e7e34; }
-    .badge-u15 { background: #117a8b; }
-    .badge-r3 { background: #6f42c1; }
-    .badge-r2 { background: #8e44ad; }
-    .badge-r1 { background: #6f42c1; }
-    .badge-n2 { background: #0056b3; }
+    /* une ligne de la liste des matchs : empilée sur téléphone, en colonnes à partir de 768 px */
+    .match-row {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 2px;
+        padding: 12px 20px;
+    }
+
+    @media (min-width: 768px) {
+        .match-row {
+            grid-template-columns: 100px minmax(0, 1fr) 52px 80px;
+            gap: 18px;
+            align-items: center;
+            padding: 12px 24px;
+        }
+    }
+
+    .badge-d2 { color: #6cb4ff; }
+    .badge-u17 { color: #7ee0a3; }
+    .badge-u15 { color: #4fd1e0; }
+    .badge-u16 { color: #b5e67a; }
+    .badge-u19 { color: #f5d76e; }
+    .badge-fem { color: #a5b4fc; }
+    .badge-r3 { color: #b99cff; }
+    .badge-r2 { color: #e39af0; }
+    .badge-r1 { color: #ff9ecb; }
+    .badge-n2 { color: #ffb86b; }
 
     .dock-icon.dock-icon-referee { background: linear-gradient(180deg, #1f3a2a, #14261c); color: #2ecc71; }
     .dock-icon.dock-icon-info { background: linear-gradient(180deg, #1f2f4f, #131d33); color: #7aa2e3; }
     .dock-icon.dock-icon-light { background: linear-gradient(180deg, #f2f2f7, #d1d1d6); color: #1c1c1e; }
-    .role-assistant { color: #f1c40f; border: 1px solid #f1c40f; }
 
     .eval-badge {
         flex: 0 0 auto;
