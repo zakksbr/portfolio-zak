@@ -89,7 +89,7 @@ function initFinders() {
             if (activeFilter === 'all') return true
             if (activeFilter === 'fav') return item.dataset.fav === 'true'
             if (activeFilter === 'wip') return item.dataset.wip === 'true'
-            return item.dataset.tags.split('|').includes(activeFilter.slice(4))
+            return true
         }
 
         const apply = () => {

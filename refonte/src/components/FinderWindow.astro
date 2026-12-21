@@ -23,45 +23,50 @@ const wipCount = projects.filter(p => p.wip).length
 
 const searchId = `${id}-search`
 ---
-<section id={id} aria-labelledby={`${id}-heading`} class="flex flex-col gap-8">
+<section id={id} aria-labelledby={`${id}-heading`} class="flex flex-col gap-6">
     <h2 id={`${id}-heading`} class="section-heading">{heading}</h2>
 
     <div class="glass window" data-finder>
         <div class="flex flex-wrap items-center gap-x-4 gap-y-3 border-b border-white/[0.07] bg-white/[0.02] px-4 py-2.5">
             <div class="traffic" aria-hidden="true"><span></span><span></span><span></span></div>
-            <h3 class="m-0 min-w-[120px] flex-1 text-[15px] font-bold md:ml-3">{title}</h3>
+            <span class="min-w-[40px] flex-1" aria-hidden="true"></span>
             <div role="group" aria-label="Présentation" class="flex gap-0.5 rounded-[7px] bg-white/[0.06] p-0.5">
                 <button type="button" class="finder-toolbar-btn" data-finder-view="gallery" aria-pressed="true" aria-label="Galerie"><Icon name="grid" size={15} strokeWidth={2} /></button>
                 <button type="button" class="finder-toolbar-btn" data-finder-view="list" aria-pressed="false" aria-label="Liste"><Icon name="list" size={15} strokeWidth={2} /></button>
             </div>
-            <label for={searchId} class="flex h-[30px] min-w-[180px] flex-1 items-center gap-1.5 rounded-[7px] border border-white/[0.08] bg-white/[0.07] px-2.5 text-[#a1a1a6] sm:flex-none">
+            <label for={searchId} class="flex h-[30px] min-w-[180px] flex-1 items-center gap-1.5 rounded-[7px] border border-white/[0.08] bg-white/[0.07] px-2.5 text-[#b8b8bd] sm:flex-none">
                 <Icon name="search" size={14} strokeWidth={2} />
                 <span class="sr-only">Rechercher un projet</span>
-                <input id={searchId} type="search" placeholder="Rechercher" data-finder-search class="w-full border-0 bg-transparent text-[13px] text-ink outline-none placeholder:text-[#8e8e93]" />
+                <input id={searchId} type="search" placeholder="Rechercher" data-finder-search class="w-full border-0 bg-transparent text-sm text-ink outline-none placeholder:text-[#a8a8ad]" />
             </label>
         </div>
 
         <div class="flex flex-col md:flex-row">
             <nav aria-label={`Filtres — ${title}`} class="flex flex-col gap-4 border-b border-white/[0.06] bg-black/20 px-2.5 py-4 md:w-[230px] md:flex-none md:border-b-0 md:border-r">
                 <div class="flex flex-col gap-0.5">
-                    <span class="px-2.5 pb-1.5 text-[11px] font-bold text-[#8e8e93]">Favoris</span>
-                    <div class="flex gap-1.5 max-md:overflow-x-auto max-md:pb-1 md:flex-col md:gap-0.5">
+                    <span class="px-2.5 pb-1.5 text-xs font-semibold text-[#a8a8ad]">Dossiers</span>
+                    <div class="flex flex-wrap gap-1.5 md:flex-col md:flex-nowrap md:gap-0.5">
                     {folders.map(f => (
-                        <a href={f.href} class="finder-side-link max-md:w-auto max-md:flex-none max-md:whitespace-nowrap max-md:bg-white/[0.06]" aria-current={f.current ? 'true' : undefined}>
+                        <a href={f.href} class="finder-side-link max-md:w-auto max-md:flex-none max-md:bg-white/[0.06]" aria-current={f.current ? 'true' : undefined}>
                             <Icon name="folder" size={16} strokeWidth={2} class="text-[var(--world)]" />
                             {f.label}
                             <span class="finder-side-count">{f.count}</span>
                         </a>
                     ))}
+                    </div>
+                </div>
+                <div class="flex flex-col gap-0.5">
+                    <span class="px-2.5 pb-1.5 text-xs font-semibold text-[#a8a8ad]">Filtres</span>
+                    <div class="flex flex-wrap gap-1.5 md:flex-col md:flex-nowrap md:gap-0.5">
                     {favCount > 0 && (
-                        <button type="button" class="finder-side-link max-md:w-auto max-md:flex-none max-md:whitespace-nowrap max-md:bg-white/[0.06]" data-finder-filter="fav" aria-pressed="false">
-                            <span aria-hidden="true">💙</span>Coup de cœur
+                        <button type="button" class="finder-side-link max-md:w-auto max-md:flex-none max-md:bg-white/[0.06]" data-finder-filter="fav" aria-pressed="false">
+                            Coup de cœur
                             <span class="finder-side-count">{favCount}</span>
                         </button>
                     )}
                     {wipCount > 0 && (
-                        <button type="button" class="finder-side-link max-md:w-auto max-md:flex-none max-md:whitespace-nowrap max-md:bg-white/[0.06]" data-finder-filter="wip" aria-pressed="false">
-                            <span aria-hidden="true">⏳</span>En cours
+                        <button type="button" class="finder-side-link max-md:w-auto max-md:flex-none max-md:bg-white/[0.06]" data-finder-filter="wip" aria-pressed="false">
+                            En cours
                             <span class="finder-side-count">{wipCount}</span>
                         </button>
                     )}
@@ -73,10 +78,10 @@ const searchId = `${id}-search`
                 <ul role="list" data-finder-grid data-view="gallery" class="finder-grid m-0 grid list-none grid-cols-[repeat(auto-fill,minmax(230px,1fr))] gap-5 p-0">
                     {projects.map((project, index) => <ProjectCard project={project} dialog={`project-${type}-${index}`} />)}
                 </ul>
-                <p data-finder-empty hidden class="py-10 text-center text-[#a1a1a6]">Aucun projet ne correspond à ta recherche.</p>
+                <p data-finder-empty hidden class="py-10 text-center text-[#b8b8bd]">Aucun projet ne correspond à ta recherche.</p>
             </div>
         </div>
 
-        <p data-finder-count aria-live="polite" class="m-0 border-t border-white/[0.06] px-4 py-1.5 text-center text-xs text-[#8e8e93]">{projects.length} éléments</p>
+        <p data-finder-count aria-live="polite" class="m-0 border-t border-white/[0.06] px-4 py-1.5 text-center text-xs text-[#a8a8ad]">{projects.length} éléments</p>
     </div>
 </section>
