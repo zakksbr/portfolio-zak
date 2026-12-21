@@ -3,43 +3,31 @@ import Window from './Window.astro'
 import Pic from './Pic.astro'
 import Icon from './Icon.astro'
 ---
-<section id="about" aria-label="Accueil" class="flex flex-wrap items-start justify-center gap-7 md:pt-6">
-    <Window title="zakariasabri.fr" class="min-w-0 max-w-[820px] flex-[999_1_560px]" label="Présentation">
-        <div class="flex flex-col gap-7 px-6 pb-9 pt-10 md:px-12 md:pt-11">
-            <div class="flex flex-wrap items-center gap-x-7 gap-y-5">
+<section id="about" aria-label="Accueil" class="flex min-h-[calc(100svh-88px)] items-center justify-center pb-32 md:min-h-[calc(100svh-107px)] md:pb-40">
+    <Window title="zakariasabri.fr" class="w-full max-w-[880px]" label="Présentation">
+        <div class="flex flex-col gap-6 px-5 pb-8 pt-6 md:px-12 md:pb-10 md:pt-10">
+            <div class="flex flex-wrap items-center gap-x-6 gap-y-4">
                 <Pic
                     src="assets/img/zakaria-portrait.jpg"
                     alt="Photo de Zakaria"
                     width={260}
                     loading="eager"
-                    class="hero-pic h-24 w-24 rounded-full border-[3px] border-[var(--world)] object-cover shadow-[0_0_0_6px_var(--world-glow-soft)] md:h-[124px] md:w-[124px]"
+                    class="h-20 w-20 rounded-full border-2 border-[var(--world)] object-cover md:h-[120px] md:w-[120px]"
                 />
-                <div class="hero-step flex min-w-0 flex-col gap-1.5">
+                <div class="flex min-w-0 flex-col gap-1">
                     <h1 class="font-display text-[clamp(2rem,6vw,3.25rem)] font-black leading-[1.05]">Zakaria SABRI</h1>
-                    <p class="text-lg text-[#a1a1a6] md:text-[19px]">Étudiant en 2ème année de BUT Informatique</p>
+                    <p class="text-lg text-[#b8b8bd] md:text-xl">Étudiant en 2<sup>e</sup> année de BUT Informatique</p>
                 </div>
             </div>
 
-            <p class="hero-step delay-1 flex flex-wrap items-center gap-x-3.5 gap-y-2 rounded-[10px] border border-white/10 bg-white/5 px-4 py-3.5">
-                <strong class="text-xs tracking-[0.08em] text-[var(--world)]">OBJECTIF :</strong>
-                <span class="text-[#e5e5ea] md:text-base">Stage en informatique de 8 à 10 semaines, entre le 18 janvier et le 26 mars 2027, en développement et infrastructure</span>
-            </p>
+            <p class="m-0 max-w-[65ch] text-base text-[#e5e5ea] md:text-lg">À la recherche d’une <strong class="text-[var(--world)]">alternance en développement et infrastructure pour <span class="whitespace-nowrap">2027-2028</span></strong>.</p>
 
-            <div class="hero-step delay-2 flex flex-wrap gap-3">
-                <a href="#perso-projects" class="btn btn-primary"><Icon name="folder" size={18} />Mes réalisations</a>
-                <a href="/arbitrage/" class="btn btn-secondary">Mon deuxième métier ⚽</a>
-                <a href="#presentation" class="btn btn-secondary"><Icon name="user" size={18} />À propos de moi</a>
+            <div class="grid grid-cols-2 gap-3 sm:flex sm:flex-wrap">
+                <a href="#perso-projects" class="btn btn-primary max-sm:col-span-2"><Icon name="folder" size={18} />Mes réalisations</a>
+                <a href="/arbitrage/" class="btn btn-secondary px-3"><span class="sm:hidden">L'arbitrage</span><span class="max-sm:hidden">Mon deuxième métier : l'arbitrage</span></a>
+                <a href="#presentation" class="btn btn-secondary px-3"><Icon name="user" size={18} /><span class="sm:hidden">À propos</span><span class="max-sm:hidden">À propos de moi</span></a>
             </div>
 
-            <a href="#perso-projects" class="hero-step delay-3 inline-flex items-center gap-3 self-start text-sm font-semibold text-[#a1a1a6] hover:text-white" aria-label="Descendre vers la suite de la page">
-                <span class="scroll-arrow relative block h-[70px] w-5 overflow-hidden text-[var(--world)]" aria-hidden="true">
-                    <svg viewBox="0 0 20 60" width="20" height="60" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="absolute left-0 top-0">
-                        <line x1="10" y1="1" x2="10" y2="57"></line>
-                        <polyline points="3,49 10,57 17,49"></polyline>
-                    </svg>
-                </span>
-                Swipez pour en savoir plus !
-            </a>
         </div>
     </Window>
 </section>

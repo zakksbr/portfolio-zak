@@ -12,8 +12,8 @@ import { saeProjects, persoProjects } from '../data/projects.js'
 
 const links = [
     { href: '#about', label: 'Accueil' },
-    { href: '#perso-projects', label: 'Projets Perso' },
-    { href: '#projects', label: 'Projets Universitaires' },
+    { href: '#perso-projects', label: 'Projets perso' },
+    { href: '#projects', label: 'Projets universitaires' },
     { href: '#reseau', label: 'Réseau' },
     { href: '#skills', label: 'Compétences' },
     { href: '#presentation', label: 'Qui suis-je' },
@@ -31,7 +31,7 @@ const dock = [
 ]
 
 const dockExtras = [
-    { href: '/arbitrage/', label: 'Mon deuxième métier ⚽', icon: 'flag', style: 'referee' },
+    { href: '/arbitrage/', label: "Mon deuxième métier : l'arbitrage", icon: 'flag', style: 'referee' },
     { href: '/assets/pdf/CV_Zakaria_Sabri.pdf', label: 'Consulter mon CV', icon: 'doc', style: 'light', external: true, mobile: false },
 ]
 ---
@@ -44,9 +44,9 @@ const dockExtras = [
     dockExtras={dockExtras}
 >
     <HeroInfo />
-    <FinderWindow id="perso-projects" heading="Projets Personnels" title="Projets perso" type="perso" />
+    <FinderWindow id="perso-projects" heading="Projets personnels" title="Projets perso" type="perso" />
     <Teaser />
-    <FinderWindow id="projects" heading="Projets Universitaires" title="Projets universitaires" type="sae" />
+    <FinderWindow id="projects" heading="Projets universitaires" title="Projets universitaires" type="sae" />
     <Network />
     <Skills />
     <About />
