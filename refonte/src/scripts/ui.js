@@ -1,7 +1,5 @@
 import { initDialogs } from './dialogs.js'
 
-const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)')
-
 // l'horloge de la barre de menus, comme sur un vrai mac
 function initClock() {
     const clock = document.getElementById('menubar-clock')
@@ -20,22 +18,22 @@ function initClock() {
     tick()
 }
 
-// chaque bloc apparaît en douceur quand il arrive à l'écran
-function initReveal() {
-    const items = document.querySelectorAll('.reveal')
-    if (!items.length) return
-    if (reduceMotion.matches || !('IntersectionObserver' in window)) {
-        items.forEach(item => item.classList.add('is-visible'))
-        return
-    }
-    const observer = new IntersectionObserver(entries => {
-        entries.forEach(entry => {
-            if (!entry.isIntersecting) return
-            entry.target.classList.add('is-visible')
-            observer.unobserve(entry.target)
-        })
-    }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' })
-    items.forEach(item => observer.observe(item))
+// le menu « Sections » de la barre du haut se referme quand on choisit une section ou qu'on clique ailleurs
+function initSectionsMenu() {
+    const menu = document.querySelector('.menu-sections')
+    if (!menu) return
+    menu.addEventListener('click', event => {
+        if (event.target.closest('a')) menu.open = false
+    })
+    document.addEventListener('click', event => {
+        if (menu.open && !menu.contains(event.target)) menu.open = false
+    })
+    document.addEventListener('keydown', event => {
+        if (event.key === 'Escape' && menu.open) {
+            menu.open = false
+            menu.querySelector('summary').focus()
+        }
+    })
 }
 
 // le point sous l'icône du dock suit la section qu'on est en train de lire
@@ -171,7 +169,7 @@ function initCarousel() {
 }
 
 initClock()
-initReveal()
+initSectionsMenu()
 initDockTracking()
 initFinders()
 initCarousel()

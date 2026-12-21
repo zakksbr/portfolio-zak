@@ -159,40 +159,8 @@
         border-color: var(--world);
     }
 
-    .tag {
-        display: inline-block;
-        font-size: 12px;
-        line-height: 1.4;
-        padding: 3px 9px;
-        border-radius: 6px;
-        background: rgba(255, 255, 255, 0.08);
-        color: #dddddd;
-    }
-
-    .chip-button {
-        font: inherit;
-        font-size: 12px;
-        line-height: 1.4;
-        padding: 4px 10px;
-        border-radius: 6px;
-        border: 1px solid transparent;
-        background: rgba(255, 255, 255, 0.08);
-        color: #dddddd;
-        text-align: left;
-        cursor: pointer;
-        transition: border-color 0.2s ease, color 0.2s ease, background-color 0.2s ease;
-    }
-
-    .chip-button:hover {
-        border-color: var(--world);
-        color: #ffffff;
-    }
-
-    .chip-button[aria-pressed="true"] {
-        background: var(--world-fill);
-        border-color: var(--world-fill);
-        color: var(--world-on-fill);
-        font-weight: 700;
+    .menu-sections summary::-webkit-details-marker {
+        display: none;
     }
 
     .dock-icon {

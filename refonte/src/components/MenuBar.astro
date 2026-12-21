@@ -5,19 +5,31 @@ interface Props {
 }
 
 const { world, links } = Astro.props
+const menuLinks = [...links, { href: '/assets/pdf/CV_Zakaria_Sabri.pdf', label: 'CV (PDF)', external: true }]
 const appName = world === 'arbitrage' ? 'Arbitrage' : 'Portfolio'
 const worlds = [
     { href: '/', label: 'Informatique', current: world === 'informatique' },
     { href: '/arbitrage/', label: 'Arbitrage', current: world === 'arbitrage' },
 ]
 ---
-<header class="sticky top-0 z-40 flex flex-wrap items-center justify-between gap-x-6 gap-y-1 border-b border-white/10 bg-[rgba(18,18,20,0.62)] px-4 py-1.5 text-[13px] backdrop-blur-xl backdrop-saturate-150 md:px-5">
-    <nav aria-label="Menu principal" class="flex flex-wrap items-center gap-x-5 gap-y-1">
-        <a href="/" class="font-display text-[15px] font-black tracking-wide">ZS.</a>
-        <span class="font-bold">{appName}</span>
-        {links.map(link => (
-            <a href={link.href} class="hidden text-ink/85 transition-colors hover:text-white lg:inline">{link.label}</a>
+<header class="sticky top-0 z-40 flex flex-wrap items-center justify-between gap-x-3 gap-y-1 border-b border-white/10 bg-[rgba(18,18,20,0.62)] px-3 py-1.5 text-sm backdrop-blur-xl backdrop-saturate-150 sm:gap-x-6 sm:px-4 md:px-5">
+    <nav aria-label="Menu principal" class="flex flex-wrap items-center gap-x-3 gap-y-1 sm:gap-x-5">
+        <a href="/" class="font-display text-base font-black tracking-wide">ZS.</a>
+        <span class="font-bold max-sm:hidden">{appName}</span>
+        {menuLinks.map(link => (
+            <a href={link.href} target={link.external ? '_blank' : undefined} rel={link.external ? 'noopener' : undefined} class="hidden text-ink/85 transition-colors hover:text-white xl:inline">{link.label}</a>
         ))}
+        <details class="menu-sections relative xl:hidden">
+            <summary data-menu-toggle class="flex min-h-[36px] cursor-pointer list-none items-center gap-1.5 rounded-md px-2 text-ink/85 hover:text-white">
+                Sections
+                <svg aria-hidden="true" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6"><path d="m3 4.5 3 3 3-3" /></svg>
+            </summary>
+            <ul class="absolute left-0 top-full z-50 m-0 mt-1.5 flex w-60 list-none flex-col rounded-xl border border-white/[0.12] bg-[#202022] p-1.5 shadow-[0_10px_30px_rgba(0,0,0,0.5)]">
+                {menuLinks.map(link => (
+                    <li><a href={link.href} target={link.external ? '_blank' : undefined} rel={link.external ? 'noopener' : undefined} class="block rounded-md px-3 py-2.5 text-sm hover:bg-white/10">{link.label}</a></li>
+                ))}
+            </ul>
+        </details>
     </nav>
     <div class="flex items-center gap-4">
         <div role="group" aria-label="Univers" class="flex gap-0.5 rounded-[7px] border border-white/10 bg-white/10 p-0.5">
@@ -32,6 +44,6 @@ const worlds = [
                 >{w.label}</a>
             ))}
         </div>
-        <time id="menubar-clock" class="hidden min-w-[9.5rem] text-right text-ink/85 sm:inline"></time>
+        <time id="menubar-clock" class="hidden min-w-[9.5rem] text-right text-ink/85 min-[1440px]:inline"></time>
     </div>
 </header>
