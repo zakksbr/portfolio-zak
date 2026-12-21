@@ -3,18 +3,19 @@ import Window from './Window.astro'
 import Pic from './Pic.astro'
 import Icon from './Icon.astro'
 ---
-<section id="presentation" aria-labelledby="presentation-heading" class="reveal flex flex-col gap-8">
+<section id="presentation" aria-labelledby="presentation-heading" class="flex flex-col gap-6">
     <h2 id="presentation-heading" class="section-heading">À propos de moi</h2>
     <Window title="Qui suis-je" label="À propos de moi">
         <div class="flex flex-wrap items-center gap-8 p-6 md:gap-12 md:p-10">
             <div class="flex flex-[1_1_240px] justify-center md:max-w-[340px]">
-                <Pic src="assets/img/zakaria-about.jpg" alt="Zakaria Sabri" width={680} class="aspect-[4/5] w-full max-w-[340px] rounded-2xl border border-white/10 object-cover shadow-[0_20px_60px_rgba(0,0,0,0.45)]" />
+                <Pic src="assets/img/zakaria-about.jpg" alt="Zakaria Sabri" width={680} class="aspect-[4/5] w-full max-w-[340px] rounded-2xl border border-white/10 object-cover" />
             </div>
-            <div class="flex min-w-0 flex-[999_1_380px] flex-col gap-4 text-[#d1d1d6] md:text-[17px]">
-                <h3 class="m-0 font-display text-[clamp(1.5rem,3vw,2rem)] font-black text-ink">Enchanté, moi c’est Zakaria !</h3>
-                <p class="m-0">Actuellement en <strong class="text-ink">BUT Informatique (parcours International)</strong> à l'IUT de Bordeaux, mon profil se cultive avec une approche polyvalente de la tech.</p>
-                <p class="m-0">Animé par la volonté d'avoir un véritable impact sur les projets que j'entreprends, je vois le code comme étant un levier d'optimisation. Qu'il s'agisse de déployer et sécuriser des réseaux, d'automatiser des tâches ou de construire des interfaces web ergonomiques, j'aime intervenir sur toute la chaîne.</p>
-                <p class="m-0">J'aborde chaque tâche avec la philosophie suivante :<br />Maximiser mes performances, fiabiliser les processus et créer des solutions fluides tout en minimisant l'effort et les ressources nécessaires.</p>
+            <div class="flex min-w-0 max-w-[65ch] flex-[999_1_380px] flex-col gap-5 text-[#ececf0] md:text-lg md:leading-relaxed">
+                <h3 class="m-0 font-display text-[clamp(1.5rem,3vw,1.875rem)] font-bold text-ink">Enchanté, moi c’est <span class="text-[var(--world)]">Zakaria</span>&nbsp;!</h3>
+                <p class="m-0">Étudiant en deuxième année de BUT Informatique à l’IUT de Bordeaux, j’aime intervenir sur toute la chaîne&nbsp;: <strong class="font-semibold text-[#9dbdf0]">réseaux, administration Linux, automatisation en Shell et Python, CI/CD et interfaces web</strong>. Mon objectif&nbsp;? Fiabiliser les processus de mes projets et consommer le moins de ressources possible, car ce qui consomme moins tourne souvent mieux&nbsp;; c’est ce qui me rapproche du <strong class="font-semibold text-[#9dbdf0]">Green IT</strong>.</p>
+                <p class="m-0">L’entrepreneuriat m’attire aussi, et il rejoint une autre de mes envies&nbsp;: <strong class="font-semibold text-[#9dbdf0]">prendre la parole</strong>. Présenter une idée, défendre un projet, convaincre un auditoire&nbsp;: j’aime m’exprimer en public et je travaille à développer mes capacités oratoires.</p>
+                <p class="m-0">Le week-end, j’échange le clavier contre le sifflet. <strong class="font-semibold text-[#9dbdf0]">Jeune Arbitre Départemental</strong> en Gironde et en Nouvelle-Aquitaine, au centre comme à la touche. J’apprends le sang-froid, la décision rapide et la gestion des conflits, sur le terrain comme sur les bancs.</p>
+                <p class="m-0">Mon prochain coup d’envoi&nbsp;: <strong class="font-semibold text-[#9dbdf0]">un stage en développement et infrastructure au LaBRI</strong> de janvier à mars 2027, puis <strong class="font-semibold text-[#9dbdf0]">une alternance en 2027-2028</strong>.</p>
                 <div class="pt-2">
                     <a href="/assets/pdf/CV_Zakaria_Sabri.pdf" target="_blank" rel="noopener" class="btn btn-primary"><Icon name="doc" size={18} />Consulter mon CV</a>
                 </div>
