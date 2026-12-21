@@ -466,7 +466,7 @@
         width: 100%;
         height: auto;
         overflow: visible;
-        font-family: var(--font-display);
+        font-family: var(--font-sans);
     }
 
     .network-link {
@@ -520,7 +520,7 @@
 
     .network-label {
         fill: #dddddd;
-        font-size: 11px;
+        font-size: 12px;
         font-weight: 400;
         paint-order: stroke;
         stroke: #1e1e20;
@@ -564,7 +564,6 @@
     .network-top {
         display: flex;
         flex-direction: column;
-        gap: 8px;
     }
 
     .network-top-item {
@@ -572,19 +571,18 @@
         align-items: center;
         justify-content: space-between;
         gap: 12px;
-        padding: 10px 14px;
-        border-radius: 10px;
-        border: 1px solid rgba(255, 255, 255, 0.08);
-        background: rgba(255, 255, 255, 0.04);
+        padding: 10px 0;
+        border: 0;
+        border-top: 1px solid rgba(255, 255, 255, 0.08);
+        background: none;
         color: var(--color-ink);
         font: inherit;
         text-align: left;
         cursor: pointer;
-        transition: border-color 0.2s ease;
     }
 
     .network-top-item:hover {
-        border-color: var(--world);
+        color: var(--world);
     }
 
     .network-top-name {
@@ -599,32 +597,29 @@
 
     .network-tags {
         display: flex;
-        flex-wrap: wrap;
-        gap: 6px;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
         margin-top: 12px;
     }
 
     .network-tag {
+        padding: 0;
+        border: 0;
+        background: none;
+        color: var(--world);
         font: inherit;
-        font-size: 12px;
-        padding: 4px 10px;
-        border-radius: 6px;
-        border: 1px solid rgba(255, 255, 255, 0.12);
-        background: rgba(255, 255, 255, 0.06);
-        color: var(--color-ink);
+        font-size: 15px;
         text-align: left;
+        text-decoration: underline;
+        text-underline-offset: 3px;
         cursor: pointer;
-        transition: border-color 0.2s ease;
-    }
-
-    .network-tag:hover {
-        border-color: var(--world);
     }
 
     .network-related {
         margin: 14px 0 0;
         font-size: 14px;
-        color: #d1d1d6;
+        color: #e0e0e5;
     }
 
     .network-related-label {
@@ -643,59 +638,28 @@
     }
 
     .network-filter {
+        width: 100%;
         font: inherit;
-        font-size: 12px;
+        font-size: 14px;
         line-height: 1.4;
-        padding: 4px 10px;
-        border-radius: 6px;
-        border: 1px solid transparent;
-        background: rgba(255, 255, 255, 0.08);
-        color: #dddddd;
+        padding: 7px 10px;
+        border-radius: 7px;
+        border: 0;
+        background: transparent;
+        color: #e5e5ea;
         text-align: left;
         cursor: pointer;
-        transition: border-color 0.2s ease, color 0.2s ease, background-color 0.2s ease;
+        transition: background-color 0.15s ease;
     }
 
     .network-filter:hover {
-        border-color: var(--world);
-        color: #ffffff;
+        background: rgba(255, 255, 255, 0.06);
     }
 
     .network-filter[aria-pressed="true"] {
-        background: var(--world-fill);
-        border-color: var(--world-fill);
-        color: var(--world-on-fill);
-        font-weight: 700;
-    }
-
-    .carousel-dot {
-        display: flex;
-        width: 24px;
-        height: 24px;
-        align-items: center;
-        justify-content: center;
-        padding: 0;
-        border: 0;
-        background: none;
-        cursor: pointer;
-    }
-
-    .carousel-dot::before {
-        content: "";
-        width: 10px;
-        height: 10px;
-        border-radius: 5px;
-        background: rgba(255, 255, 255, 0.25);
-        transition: background-color 0.2s ease, width 0.2s ease;
-    }
-
-    .carousel-dot[aria-current="true"] {
-        width: 34px;
-    }
-
-    .carousel-dot[aria-current="true"]::before {
-        width: 26px;
-        background: var(--world);
+        background: var(--world-glow);
+        color: #ffffff;
+        font-weight: 600;
     }
 
     .carousel-arrow {

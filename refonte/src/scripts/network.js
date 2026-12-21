@@ -108,7 +108,8 @@ function initNetwork() {
         detail.appendChild(el('h3', 'network-detail-title', "Vue d'ensemble"))
         detail.appendChild(el('p', 'network-detail-sub', 'Mes collaborateurs les plus fréquents :'))
         const list = el('div', 'network-top')
-        collaborators.slice(0, 2).forEach(n => {
+        const shown = window.matchMedia('(max-width: 767px)').matches ? collaborators : collaborators.slice(0, 2)
+        shown.forEach(n => {
             const btn = el('button', 'network-top-item')
             btn.type = 'button'
             btn.appendChild(el('span', 'network-top-name', n.id))

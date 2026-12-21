@@ -4,41 +4,30 @@ import { saeProjects } from '../data/projects.js'
 
 const graphData = saeProjects.map(p => ({ title: p.title, team: p.team ?? [] }))
 
-const stats = [
-    { key: 'collaborators', label: 'collaborateurs' },
-    { key: 'team', label: 'projets en équipe' },
-    { key: 'solo', label: 'projets en solo' },
-]
 ---
-<section id="reseau" aria-labelledby="reseau-heading" class="flex flex-col gap-8">
-    <div class="flex flex-col items-center gap-4 text-center">
+<section id="reseau" aria-labelledby="reseau-heading" class="flex flex-col gap-6">
+    <div class="flex flex-col gap-3">
         <h2 id="reseau-heading" class="section-heading">Mes collaborateurs</h2>
-        <p class="m-0 max-w-[680px] text-[#a1a1a6]">Chaque cercle est une personne avec qui j'ai travaillé sur un projet universitaire. Plus le trait est épais, plus on a fait de projets ensemble.</p>
+        <p class="m-0 max-w-[65ch] text-[#b8b8bd] max-md:hidden">Chaque cercle est une personne avec qui j'ai travaillé sur un projet universitaire. Plus le trait est épais, plus on a fait de projets ensemble.</p>
+        <p class="m-0 max-w-[65ch] text-[#b8b8bd] md:hidden">Chaque nom est une personne avec qui j'ai travaillé sur un projet universitaire.</p>
+        <p class="m-0 text-[#e0e0e5]"><strong class="text-[var(--world)]" data-stat="collaborators">–</strong> collaborateurs, <strong class="text-[var(--world)]" data-stat="team">–</strong> projets en équipe et <strong class="text-[var(--world)]" data-stat="solo">–</strong> projets en solo.</p>
     </div>
 
     <div class="flex flex-wrap items-start gap-6">
-        <Window title="Réseau" class="min-w-0 flex-[999_1_560px]" label="Graphe du réseau">
+        <Window title="Réseau" class="min-w-0 flex-[999_1_560px] max-md:hidden" label="Graphe du réseau">
             <div class="p-3 md:p-4">
                 <div id="network-graph" class="min-h-[320px]"></div>
-                <p class="network-fallback m-0 p-6 text-center text-[#a1a1a6]" hidden>Le graphe n'a pas pu se charger, mais la fiche et les filtres restent disponibles.</p>
+                <p class="network-fallback m-0 p-6 text-center text-[#b8b8bd]" hidden>Le graphe n'a pas pu se charger, mais la fiche et les filtres restent disponibles.</p>
             </div>
         </Window>
 
         <aside aria-label="Détails du réseau" class="flex min-w-0 flex-[1_1_300px] flex-col gap-4 lg:max-w-[360px]">
-            <div class="grid grid-cols-3 gap-2.5">
-                {stats.map(s => (
-                    <div class="widget flex flex-col items-center gap-0.5 px-2 py-3.5 text-center">
-                        <span class="font-display text-[28px] font-black leading-none text-[var(--world)]" data-stat={s.key}>–</span>
-                        <span class="text-xs text-[#a1a1a6]">{s.label}</span>
-                    </div>
-                ))}
-            </div>
-
-            <div id="network-detail" aria-live="polite" class="widget p-5"></div>
-
-            <div class="widget p-5">
-                <h3 class="label-caps m-0 mb-3">Filtrer par projet</h3>
-                <div id="network-filters" role="group" aria-label="Filtrer le graphe par projet" class="flex flex-wrap gap-1.5"></div>
+            <div class="glass window">
+                <div id="network-detail" aria-live="polite" class="p-5"></div>
+                <div class="border-t border-white/[0.08] p-3 max-md:hidden">
+                    <h3 class="label-caps m-0 mb-1 px-2.5">Filtrer par projet</h3>
+                    <div id="network-filters" role="group" aria-label="Filtrer le graphe par projet" class="flex flex-col gap-0.5"></div>
+                </div>
             </div>
         </aside>
     </div>
