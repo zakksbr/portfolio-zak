@@ -5,12 +5,12 @@
     --color-card: #161616;
     --color-line: #222222;
     --color-ink: #f5f5f7;
-    --color-muted: #a0a0a0;
-    --color-subtle: #8e8e93;
+    --color-muted: #b8b8bd;
+    --color-subtle: #a8a8ad;
     --color-accent: #7aa2e3;
     --color-accent-fill: #2f5096;
     --color-referee: #2ecc71;
-    --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", sans-serif;
+    --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
     --font-display: "Montserrat", sans-serif;
 }
 
@@ -46,6 +46,14 @@
         -webkit-font-smoothing: antialiased;
     }
 
+    h1, h2, h3 {
+        text-wrap: balance;
+    }
+
+    p {
+        text-wrap: pretty;
+    }
+
     a {
         color: inherit;
         text-decoration: none;
@@ -59,11 +67,11 @@
 
 @layer components {
     .glass {
-        background: rgba(30, 30, 32, 0.74);
+        background: rgba(27, 27, 30, 0.92);
         backdrop-filter: blur(30px) saturate(150%);
         -webkit-backdrop-filter: blur(30px) saturate(150%);
         border: 1px solid rgba(255, 255, 255, 0.1);
-        box-shadow: 0 30px 80px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+        box-shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 8px 24px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.05);
     }
 
     .window {
@@ -104,29 +112,17 @@
     }
 
     .label-caps {
-        font-size: 11px;
-        font-weight: 700;
-        letter-spacing: 0.08em;
-        text-transform: uppercase;
+        font-size: 14px;
+        font-weight: 600;
         color: var(--color-muted);
     }
 
     .section-heading {
         font-family: var(--font-display);
-        font-weight: 900;
-        font-size: clamp(1.8rem, 4vw, 2.5rem);
+        font-weight: 700;
+        font-size: clamp(1.75rem, 3.5vw, 2.25rem);
         line-height: 1.15;
-        text-align: center;
-    }
-
-    .section-heading::after {
-        content: "";
-        display: block;
-        width: 72px;
-        height: 3px;
-        margin: 0.8rem auto 0;
-        border-radius: 3px;
-        background: var(--world);
+        text-align: left;
     }
 
     .btn {
@@ -832,7 +828,7 @@
     border-radius: 7px;
     background: rgba(255, 255, 255, 0.08);
     font-size: 12px;
-    color: #d1d1d6;
+    color: #e0e0e5;
     white-space: nowrap;
     text-overflow: ellipsis;
 }
@@ -880,14 +876,14 @@
 
 .legal p {
     margin: 0 0 10px;
-    color: #d1d1d6;
+    color: #e0e0e5;
 }
 
 .legal ul {
     margin: 0 0 10px;
     padding-left: 1.2rem;
     list-style: disc;
-    color: #d1d1d6;
+    color: #e0e0e5;
 }
 
 .legal li {
